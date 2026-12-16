@@ -66,5 +66,5 @@ public class HMConfig {
 		}
     }
     
-    public static float init(){return ZOMBIE_PIGLIN_BATET_ARMOR_CHANCE;}
+    public static void init(){}
 }

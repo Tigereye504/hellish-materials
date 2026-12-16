@@ -25,6 +25,7 @@ public class HellishMaterials implements ModInitializer{
         HMBrewingRecipes.register();
         HMLootConditionTypes.register();
         HMLootTables.register();
+        HMFeatures.register();
         HMLussRandomAttackEffects.register();
         HMLussRandomBreakEffects.register();
         ResourceManagerHelper.get(ResourceType.SERVER_DATA).registerReloadListener(new LussDustLootManager());
