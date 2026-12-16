@@ -1,6 +1,6 @@
 package net.tigereye.hellishmaterials.blocks;
 
-import net.fabricmc.fabric.api.object.builder.v1.block.FabricBlockSettings;
+import net.minecraft.block.AbstractBlock;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.Blocks;
@@ -17,7 +17,7 @@ import java.util.function.Consumer;
 public class VuldOre extends Block {
     
     public VuldOre(){
-        super(FabricBlockSettings.copyOf(Blocks.STONE)
+        super(AbstractBlock.Settings.copy(Blocks.STONE)
             .strength(20f,800f)
             .requiresTool()
             //.breakByTool(FabricToolTags.PICKAXES, 2)
@@ -29,7 +29,7 @@ public class VuldOre extends Block {
         player.incrementStat(Stats.MINED.getOrCreateStat(this));
         player.addExhaustion(0.005F);
         dropStacks(state, world, pos, blockEntity, player, stack);
-        player.getStackInHand(player.getActiveHand()).damage(250, player, (Consumer<LivingEntity>)((p) -> p.sendToolBreakStatus(player.getActiveHand())));
+        player.getStackInHand(player.getActiveHand()).damage(250, player, LivingEntity.getSlotForHand(player.getActiveHand()));
     }
 
     /*public static void SpawnVuldInBiome(Biome biome) {

@@ -1,6 +1,6 @@
 package net.tigereye.hellishmaterials.blocks;
 
-import net.fabricmc.fabric.api.object.builder.v1.block.FabricBlockSettings;
+import net.minecraft.block.AbstractBlock;
 import net.minecraft.block.Block;
 import net.minecraft.block.Blocks;
 import net.minecraft.sound.BlockSoundGroup;
@@ -8,7 +8,7 @@ import net.minecraft.sound.BlockSoundGroup;
 public class BatetOre extends Block {
     
     public BatetOre(){
-        super(FabricBlockSettings.copyOf(Blocks.IRON_BLOCK)
+        super(AbstractBlock.Settings.copy(Blocks.IRON_BLOCK)
             .strength(3f,5f)
             .requiresTool()
             .sounds(BlockSoundGroup.STONE)

@@ -1,7 +1,6 @@
 package net.tigereye.hellishmaterials.registration;
 
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
-import net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder;
 import net.minecraft.block.Block;
 import net.minecraft.block.DispenserBlock;
 import net.minecraft.block.entity.BlockEntityType;
@@ -12,6 +11,7 @@ import net.minecraft.potion.Potion;
 import net.minecraft.registry.Registries;
 import net.minecraft.registry.RegistryKey;
 import net.minecraft.registry.RegistryKeys;
+import net.minecraft.registry.entry.RegistryEntry;
 import net.minecraft.registry.tag.TagKey;
 import net.minecraft.util.Identifier;
 import net.minecraft.registry.Registry;
@@ -41,7 +41,7 @@ public class HMItems {
     public static final Block LUSS_ORE = new LussOre();
     public static final Block LUSS_BLOCK = new LussBlock();
 
-    public static final ArmorMaterial VULD_ARMOR = new VuldArmorMaterial();
+    public static final RegistryEntry<ArmorMaterial> VULD_ARMOR = HMArmorMaterials.VULD;
     public static final Item VULD_HELM = new VuldHelmet(VULD_ARMOR, ArmorItem.Type.HELMET);
     public static final Item VULD_CHESTPLATE = new VuldChestplate(VULD_ARMOR, ArmorItem.Type.CHESTPLATE);
     public static final Item VULD_LEGGINGS = new VuldLeggings(VULD_ARMOR, ArmorItem.Type.LEGGINGS);
@@ -59,7 +59,7 @@ public class HMItems {
     public static final Block VAPOROUS_VULD = new VaporousVuld();
     public static BlockEntityType<VaporousVuldBlockEntity> VAPOROUS_VULD_BLOCK_ENTITY;
 
-    public static final ArmorMaterial BATET_ARMOR = new BatetArmorMaterial();
+    public static final RegistryEntry<ArmorMaterial> BATET_ARMOR = HMArmorMaterials.BATET;
     public static final Item BATET_HELM = new BatetArmor(BATET_ARMOR, ArmorItem.Type.HELMET);
     public static final Item BATET_CHESTPLATE = new BatetArmor(BATET_ARMOR, ArmorItem.Type.CHESTPLATE);
     public static final Item BATET_LEGGINGS = new BatetArmor(BATET_ARMOR, ArmorItem.Type.LEGGINGS);
@@ -74,31 +74,31 @@ public class HMItems {
     public static final Block BATET_ORE = new BatetOre();
     public static final Block BATET_BLOCK = new BatetBlock();
 
-    public static final Potion BLEEDING = new Potion("bleeding", new StatusEffectInstance(HMStatusEffects.BLEEDING, 3600));
-    public static final Potion LONG_BLEEDING = new Potion("bleeding", new StatusEffectInstance(HMStatusEffects.BLEEDING, 9600));
-    public static final Potion STRONG_BLEEDING = new Potion("bleeding", new StatusEffectInstance(HMStatusEffects.BLEEDING, 1800, 1));
-    public static final Potion GUTS = new Potion("guts", new StatusEffectInstance(HMStatusEffects.GUTS, 3600));
-    public static final Potion LONG_GUTS = new Potion("guts", new StatusEffectInstance(HMStatusEffects.GUTS, 9600));
-    public static final Potion STRONG_GUTS = new Potion("guts", new StatusEffectInstance(HMStatusEffects.GUTS, 1800, 1));
+    public static final RegistryEntry<Potion> BLEEDING = registerPotion("bleeding", new Potion("bleeding", new StatusEffectInstance(HMStatusEffects.BLEEDING, 3600)));
+    public static final RegistryEntry<Potion> LONG_BLEEDING = registerPotion("long_bleeding", new Potion("bleeding", new StatusEffectInstance(HMStatusEffects.BLEEDING, 9600)));
+    public static final RegistryEntry<Potion> STRONG_BLEEDING = registerPotion("strong_bleeding", new Potion("bleeding", new StatusEffectInstance(HMStatusEffects.BLEEDING, 1800, 1)));
+    public static final RegistryEntry<Potion> GUTS = registerPotion("guts", new Potion("guts", new StatusEffectInstance(HMStatusEffects.GUTS, 3600)));
+    public static final RegistryEntry<Potion> LONG_GUTS = registerPotion("long_guts", new Potion("guts", new StatusEffectInstance(HMStatusEffects.GUTS, 9600)));
+    public static final RegistryEntry<Potion> STRONG_GUTS = registerPotion("strong_guts", new Potion("guts", new StatusEffectInstance(HMStatusEffects.GUTS, 1800, 1)));
 
     public static final Item LUSS_DICE = new LussDice();
     public static final Item EXPLODING_DICE = new ExplodingDice();
     public static final Item LUCKSTONE = new Luckstone();
     public static final Item MORATORIUM = new Moratorium();
 
-    public static final Potion LONG_LUCK = new Potion("luck", new StatusEffectInstance(StatusEffects.LUCK, 9600));
-    public static final Potion STRONG_LUCK = new Potion("luck", new StatusEffectInstance(StatusEffects.LUCK, 1800, 1));
-    public static final Potion UNLUCK = new Potion("unluck", new StatusEffectInstance(StatusEffects.UNLUCK, 3600));
-    public static final Potion LONG_UNLUCK = new Potion("unluck", new StatusEffectInstance(StatusEffects.UNLUCK, 9600));
-    public static final Potion STRONG_UNLUCK = new Potion("unluck", new StatusEffectInstance(StatusEffects.UNLUCK, 1800, 1));
+    public static final RegistryEntry<Potion> LONG_LUCK = registerPotion("long_luck", new Potion("luck", new StatusEffectInstance(StatusEffects.LUCK, 9600)));
+    public static final RegistryEntry<Potion> STRONG_LUCK = registerPotion("strong_luck", new Potion("luck", new StatusEffectInstance(StatusEffects.LUCK, 1800, 1)));
+    public static final RegistryEntry<Potion> UNLUCK = registerPotion("unluck", new Potion("unluck", new StatusEffectInstance(StatusEffects.UNLUCK, 3600)));
+    public static final RegistryEntry<Potion> LONG_UNLUCK = registerPotion("long_unluck", new Potion("unluck", new StatusEffectInstance(StatusEffects.UNLUCK, 9600)));
+    public static final RegistryEntry<Potion> STRONG_UNLUCK = registerPotion("strong_unluck", new Potion("unluck", new StatusEffectInstance(StatusEffects.UNLUCK, 1800, 1)));
 
-    public static final TagKey<Item> TAG_LUSS = TagKey.of(RegistryKeys.ITEM, new Identifier(HellishMaterials.MODID,"luss"));
-    public static final TagKey<Item> TAG_VULD = TagKey.of(RegistryKeys.ITEM, new Identifier(HellishMaterials.MODID,"vuld"));
-    public static final TagKey<Item> TAG_BATET = TagKey.of(RegistryKeys.ITEM, new Identifier(HellishMaterials.MODID,"batet"));
-    public static final TagKey<Item> TAG_LUSS_BLACKLIST = TagKey.of(RegistryKeys.ITEM, new Identifier(HellishMaterials.MODID,"luss_blacklist"));
-    public static final TagKey<Item> ITEM_TAG_IMMUNE_TO_VULD = TagKey.of(RegistryKeys.ITEM, new Identifier(HellishMaterials.MODID,"immune_to_vuld"));
-    public static final TagKey<Block> TAG_REPLACEABLE_VULD_ORE = TagKey.of(RegistryKeys.BLOCK, new Identifier(HellishMaterials.MODID,"replaceable_vuld_ore"));
-    public static final TagKey<Block> BLOCK_TAG_IMMUNE_TO_VULD = TagKey.of(RegistryKeys.BLOCK, new Identifier(HellishMaterials.MODID,"immune_to_vuld"));
+    public static final TagKey<Item> TAG_LUSS = TagKey.of(RegistryKeys.ITEM, Identifier.of(HellishMaterials.MODID,"luss"));
+    public static final TagKey<Item> TAG_VULD = TagKey.of(RegistryKeys.ITEM, Identifier.of(HellishMaterials.MODID,"vuld"));
+    public static final TagKey<Item> TAG_BATET = TagKey.of(RegistryKeys.ITEM, Identifier.of(HellishMaterials.MODID,"batet"));
+    public static final TagKey<Item> TAG_LUSS_BLACKLIST = TagKey.of(RegistryKeys.ITEM, Identifier.of(HellishMaterials.MODID,"luss_blacklist"));
+    public static final TagKey<Item> ITEM_TAG_IMMUNE_TO_VULD = TagKey.of(RegistryKeys.ITEM, Identifier.of(HellishMaterials.MODID,"immune_to_vuld"));
+    public static final TagKey<Block> TAG_REPLACEABLE_VULD_ORE = TagKey.of(RegistryKeys.BLOCK, Identifier.of(HellishMaterials.MODID,"replaceable_vuld_ore"));
+    public static final TagKey<Block> BLOCK_TAG_IMMUNE_TO_VULD = TagKey.of(RegistryKeys.BLOCK, Identifier.of(HellishMaterials.MODID,"immune_to_vuld"));
 
 
   public static void register(){
@@ -129,8 +129,8 @@ public class HMItems {
 
     registerBlock("vaporous_vuld", VAPOROUS_VULD);
     VAPOROUS_VULD_BLOCK_ENTITY = Registry.register(Registries.BLOCK_ENTITY_TYPE,
-        new Identifier(HellishMaterials.MODID, "vaporous_vuld_block_entity"),
-        FabricBlockEntityTypeBuilder.create(VaporousVuldBlockEntity::new, VAPOROUS_VULD).build(null));
+        Identifier.of(HellishMaterials.MODID, "vaporous_vuld_block_entity"),
+        BlockEntityType.Builder.create(VaporousVuldBlockEntity::new, VAPOROUS_VULD).build(null));
 
     registerItem("batet_helm", BATET_HELM,ItemGroups.COMBAT);
     registerItem("batet_chestplate", BATET_CHESTPLATE,ItemGroups.COMBAT);
@@ -146,39 +146,28 @@ public class HMItems {
     registerBlock("batet_ore", BATET_ORE);
     registerBlock("batet_block", BATET_BLOCK);
 
-    registerPotion("bleeding", BLEEDING);
-    registerPotion("long_bleeding", LONG_BLEEDING);
-    registerPotion("strong_bleeding", STRONG_BLEEDING);
-    registerPotion("guts", GUTS);
-    registerPotion("long_guts", LONG_GUTS);
-    registerPotion("strong_guts", STRONG_GUTS);
 
     registerItem("moratorium", MORATORIUM, ItemGroups.COMBAT);
     registerItem("luckstone", LUCKSTONE, ItemGroups.TOOLS);
     registerItem("luss_dice", LUSS_DICE, ItemGroups.TOOLS);
     registerItem("exploding_dice", EXPLODING_DICE, ItemGroups.COMBAT);
 
-    registerPotion("long_luck", LONG_LUCK);
-    registerPotion("strong_luck", STRONG_LUCK);
-    registerPotion("unluck", UNLUCK);
-    registerPotion("long_unluck", LONG_UNLUCK);
-    registerPotion("strong_unluck", STRONG_UNLUCK);
 
-    DispenserBlock.registerBehavior(HMItems.FLASK_OF_VAPOROUS_VULD, new FlaskOfVaporousVuld.DispenserBehaviour());
+    DispenserBlock.registerProjectileBehavior(HMItems.FLASK_OF_VAPOROUS_VULD);
 
     }
     
     public static void registerItem(String name, Item item, RegistryKey<ItemGroup> itemGroup){
-        Registry.register(Registries.ITEM, new Identifier(HellishMaterials.MODID, name), item);
+        Registry.register(Registries.ITEM, Identifier.of(HellishMaterials.MODID, name), item);
         ItemGroupEvents.modifyEntriesEvent(itemGroup).register(entries -> entries.add(item));
     }
     
     public static void registerBlock(String name, Block block){
-        Registry.register(Registries.BLOCK, new Identifier(HellishMaterials.MODID, name), block);
+        Registry.register(Registries.BLOCK, Identifier.of(HellishMaterials.MODID, name), block);
         registerItem(name, new BlockItem(block, new Item.Settings()),ItemGroups.BUILDING_BLOCKS);
     }
     
-    public static void registerPotion(String name, Potion potion){
-        Registry.register(Registries.POTION, new Identifier(HellishMaterials.MODID, name), potion);
+    public static RegistryEntry<Potion> registerPotion(String name, Potion potion){
+        return Registry.registerReference(Registries.POTION, Identifier.of(HellishMaterials.MODID, name), potion);
     }
 }

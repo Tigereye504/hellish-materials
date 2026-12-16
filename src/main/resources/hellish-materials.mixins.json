@@ -2,20 +2,20 @@
   "required": true,
   "minVersion": "0.8",
   "package": "net.tigereye.hellishmaterials.mixins",
-  "compatibilityLevel": "JAVA_17",
+  "compatibilityLevel": "JAVA_21",
   "mixins": [
     "BlockMixin",
-    "BrewingRecipeRegistryMixin",
-    "ClientPlayerEntityMixin",
     "GlowstoneBlobFeatureGenerateMixin",
     "ItemPostMineMixin",
     "LivingEntityMixin",
     "PiglinEntityEquipmentMixin",
     "PlayerEntityApplyDamageMixin",
+    "StatusEffectInstanceMixin",
     "WitherSkeletonEntityEquipmentMixin",
     "ZombifiedPiglinEntityEquipmentMixin"
   ],
   "client": [
+    "ClientPlayerEntityMixin"
   ],
   "injectors": {
     "defaultRequire": 1

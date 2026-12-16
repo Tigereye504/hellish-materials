@@ -1,6 +1,6 @@
 package net.tigereye.hellishmaterials.items.vuld.tools;
 
-import net.minecraft.client.item.TooltipContext;
+import net.minecraft.item.tooltip.TooltipType;
 import net.minecraft.item.*;
 import net.minecraft.text.Text;
 import net.minecraft.world.World;
@@ -17,7 +17,7 @@ public class VuldAxe extends BaseAxe {
         super(material);
     }
 
-    public VuldAxe(ToolMaterial material, int attackDamage, float attackSpeed) {
+    public VuldAxe(ToolMaterial material, float attackDamage, float attackSpeed) {
         super(material, attackDamage, attackSpeed, new Item.Settings());
     }
 
@@ -26,8 +26,8 @@ public class VuldAxe extends BaseAxe {
         return false;
     }
     @Override
-    public void appendTooltip(ItemStack stack, @Nullable World world, List<Text> tooltip, TooltipContext context) {
-        super.appendTooltip(stack,world,tooltip,context);
+    public void appendTooltip(ItemStack stack, TooltipContext context, List<Text> tooltip, TooltipType type) {
+        super.appendTooltip(stack,context,tooltip,type);
         tooltip.add(Text.translatable("item." + HellishMaterials.MODID + ".vuld.tooltip"));
     }
 }

@@ -2,20 +2,21 @@ package net.tigereye.hellishmaterials.items;
 
 import net.minecraft.item.Item;
 import net.minecraft.item.ShovelItem;
+import net.minecraft.item.MiningToolItem;
 import net.minecraft.item.ToolMaterial;
 
 public class BaseShovel extends ShovelItem {
 
-    public BaseShovel(ToolMaterial material, int attackDamage, float attackSpeed, Settings settings) {
-        super(material, attackDamage, attackSpeed, settings);
+    public BaseShovel(ToolMaterial material, float attackDamage, float attackSpeed, Settings settings) {
+        super(material, settings.attributeModifiers(MiningToolItem.createAttributeModifiers(material, attackDamage, attackSpeed)));
     }
 
-    public BaseShovel(ToolMaterial material, int attackDamage, float attackSpeed) {
-        super(material, attackDamage, attackSpeed, new Item.Settings());
+    public BaseShovel(ToolMaterial material, float attackDamage, float attackSpeed) {
+        this(material, attackDamage, attackSpeed, new Item.Settings());
     }
 
     public BaseShovel(ToolMaterial material) {
-        super(material, -1.5f, -3f, new Item.Settings());
+        this(material, -1.5f, -3f, new Item.Settings());
     }
     
 }

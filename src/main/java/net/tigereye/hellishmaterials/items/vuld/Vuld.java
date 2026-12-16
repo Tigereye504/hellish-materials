@@ -1,7 +1,7 @@
 package net.tigereye.hellishmaterials.items.vuld;
 
 import net.minecraft.block.Block;
-import net.minecraft.client.item.TooltipContext;
+import net.minecraft.item.tooltip.TooltipType;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
@@ -39,8 +39,8 @@ public class Vuld extends Item{
         }
     }
     @Override
-    public void appendTooltip(ItemStack stack, @Nullable World world, List<Text> tooltip, TooltipContext context) {
-        super.appendTooltip(stack,world,tooltip,context);
+    public void appendTooltip(ItemStack stack, TooltipContext context, List<Text> tooltip, TooltipType type) {
+        super.appendTooltip(stack,context,tooltip,type);
         tooltip.add(Text.translatable("item." + HellishMaterials.MODID + ".vuld.tooltip"));
     }
 }

@@ -10,10 +10,10 @@ import net.tigereye.hellishmaterials.HellishMaterials;
 import net.tigereye.hellishmaterials.interfaces.BloodDebtTracker;
 
 public class HMGUI {
-    public static final Identifier ENDEBTED_HEARTS = new Identifier(HellishMaterials.MODID,"textures/gui/endebted_hearts.png");
+    public static final Identifier ENDEBTED_HEARTS = Identifier.of(HellishMaterials.MODID,"textures/gui/endebted_hearts.png");
 
     public static void register(){
-        HudRenderCallback.EVENT.register((drawContext,delta) -> {
+        HudRenderCallback.EVENT.register((drawContext, tickCounter) -> {
             MinecraftClient client = MinecraftClient.getInstance();
             ClientPlayerEntity player = client.player;
             if(player != null && !(player.isCreative() || player.isSpectator())) {

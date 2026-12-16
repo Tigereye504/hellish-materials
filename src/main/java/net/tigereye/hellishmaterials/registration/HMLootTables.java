@@ -1,6 +1,10 @@
 package net.tigereye.hellishmaterials.registration;
 
-import net.fabricmc.fabric.api.loot.v2.LootTableEvents;
+import net.fabricmc.fabric.api.loot.v3.LootTableEvents;
+import net.minecraft.loot.LootTable;
+import net.minecraft.loot.LootTables;
+import net.minecraft.registry.RegistryKey;
+import net.minecraft.registry.RegistryKeys;
 import net.minecraft.loot.LootPool;
 import net.minecraft.loot.condition.*;
 import net.minecraft.loot.entry.ItemEntry;
@@ -11,16 +15,15 @@ import net.minecraft.loot.provider.number.ConstantLootNumberProvider;
 import net.minecraft.predicate.TagPredicate;
 import net.minecraft.predicate.entity.DamageSourcePredicate;
 import net.minecraft.predicate.item.ItemPredicate;
-import net.minecraft.util.Identifier;
 import net.tigereye.hellishmaterials.loot.condition.MatchKillerWeaponLootCondition;
 
 public class HMLootTables {
     
-    private static final Identifier WITHER_SKELETON_LOOT_TABLE_ID = new Identifier("minecraft", "entities/wither_skeleton");
-    private static final Identifier WITHER_LOOT_TABLE_ID = new Identifier("minecraft", "entities/wither");
-    private static final Identifier NETHER_FORTRESS_LOOT_TABLE_ID = new Identifier("minecraft", "chests/nether_bridge");
-    private static final Identifier BASTION_TREASURE_TABLE_ID = new Identifier("minecraft", "chests/bastion_treasure");
-    private static final Identifier BASTION_OTHER_TABLE_ID = new Identifier("minecraft", "chests/bastion_other");
+    private static final RegistryKey<LootTable> WITHER_SKELETON_LOOT_TABLE_ID = net.minecraft.entity.EntityType.WITHER_SKELETON.getLootTableId();
+    private static final RegistryKey<LootTable> WITHER_LOOT_TABLE_ID = net.minecraft.entity.EntityType.WITHER.getLootTableId();
+    private static final RegistryKey<LootTable> NETHER_FORTRESS_LOOT_TABLE_ID = LootTables.NETHER_BRIDGE_CHEST;
+    private static final RegistryKey<LootTable> BASTION_TREASURE_TABLE_ID = LootTables.BASTION_TREASURE_CHEST;
+    private static final RegistryKey<LootTable> BASTION_OTHER_TABLE_ID = LootTables.BASTION_OTHER_CHEST;
 
 
 
@@ -28,7 +31,7 @@ public class HMLootTables {
 
 
 
-        LootTableEvents.MODIFY.register((resourceManager, lootManager, id, supplier, setter) -> {
+        LootTableEvents.MODIFY.register((id, supplier, source, registries) -> {
             //Anything broken by Vuld drops *nothing*
             supplier.apply(SetCountLootFunction.builder(ConstantLootNumberProvider.create(0)).conditionally(
                 MatchToolLootCondition.builder(ItemPredicate.Builder.create().tag(HMItems.TAG_VULD)))
@@ -40,7 +43,7 @@ public class HMLootTables {
             //Anything that dies from the wither damage type drops a drop of vuld
             supplier.pool(
                 LootPool.builder().conditionally(DamageSourcePropertiesLootCondition.builder(
-                    DamageSourcePredicate.Builder.create().tag(TagPredicate.expected(HMDamageTypes.TAG_PRODUCES_VULD_DROP))).build())
+                    DamageSourcePredicate.Builder.create().tag(TagPredicate.expected(HMDamageTypes.TAG_PRODUCES_VULD_DROP))))
                     .with(ItemEntry.builder(HMItems.VULD_DROP))
                     .build()
             );
@@ -58,7 +61,7 @@ public class HMLootTables {
                     .rolls(ConstantLootNumberProvider.create(1))
                     .with(ItemEntry.builder(HMItems.VULD_DROP))
                     .conditionally(KilledByPlayerLootCondition.builder())
-                    .conditionally(RandomChanceWithLootingLootCondition.builder(.05f, .02f));
+                    .conditionally(RandomChanceWithEnchantedBonusLootCondition.builder(registries, .05f, .02f));
                 supplier.pool(poolBuilder);
             }
             //Nether Fortresses have loot related to Hellish Materials
@@ -84,13 +87,13 @@ public class HMLootTables {
                 supplier.pool(poolBuilder);
                 poolBuilder = LootPool.builder()
                     .rolls(BinomialLootNumberProvider.create(20,.1f))
-                        .with(ItemEntry.builder(HMItems.BATET_HELM).weight(1).apply(new EnchantRandomlyLootFunction.Builder()))
-                        .with(ItemEntry.builder(HMItems.BATET_CHESTPLATE).weight(1).apply(new EnchantRandomlyLootFunction.Builder()))
-                        .with(ItemEntry.builder(HMItems.BATET_LEGGINGS).weight(1).apply(new EnchantRandomlyLootFunction.Builder()))
-                        .with(ItemEntry.builder(HMItems.BATET_BOOTS).weight(1).apply(new EnchantRandomlyLootFunction.Builder()))
-                        .with(ItemEntry.builder(HMItems.BATET_SWORD).weight(1).apply(new EnchantRandomlyLootFunction.Builder()))
-                        .with(ItemEntry.builder(HMItems.BATET_PICKAXE).weight(1).apply(new EnchantRandomlyLootFunction.Builder()))
-                        .with(ItemEntry.builder(HMItems.BATET_AXE).weight(1).apply(new EnchantRandomlyLootFunction.Builder()));
+                        .with(ItemEntry.builder(HMItems.BATET_HELM).weight(1).apply(EnchantRandomlyLootFunction.builder(registries)))
+                        .with(ItemEntry.builder(HMItems.BATET_CHESTPLATE).weight(1).apply(EnchantRandomlyLootFunction.builder(registries)))
+                        .with(ItemEntry.builder(HMItems.BATET_LEGGINGS).weight(1).apply(EnchantRandomlyLootFunction.builder(registries)))
+                        .with(ItemEntry.builder(HMItems.BATET_BOOTS).weight(1).apply(EnchantRandomlyLootFunction.builder(registries)))
+                        .with(ItemEntry.builder(HMItems.BATET_SWORD).weight(1).apply(EnchantRandomlyLootFunction.builder(registries)))
+                        .with(ItemEntry.builder(HMItems.BATET_PICKAXE).weight(1).apply(EnchantRandomlyLootFunction.builder(registries)))
+                        .with(ItemEntry.builder(HMItems.BATET_AXE).weight(1).apply(EnchantRandomlyLootFunction.builder(registries)));
                 supplier.pool(poolBuilder);
             }
             //Bastions have loot related to Hellish Materials
@@ -100,11 +103,11 @@ public class HMLootTables {
                         .with(ItemEntry.builder(HMItems.LUSS_INGOT).weight(10))
                         .with(ItemEntry.builder(HMItems.BATET_GEM).weight(1))
                         .with(ItemEntry.builder(HMItems.LUSS_DICE).weight(6))
-                        .with(ItemEntry.builder(HMItems.LUSS_AXE).weight(2).apply(new EnchantRandomlyLootFunction.Builder()))
-                        .with(ItemEntry.builder(HMItems.LUSS_HOE).weight(2).apply(new EnchantRandomlyLootFunction.Builder()))
-                        .with(ItemEntry.builder(HMItems.LUSS_PICKAXE).weight(2).apply(new EnchantRandomlyLootFunction.Builder()))
-                        .with(ItemEntry.builder(HMItems.LUSS_SHOVEL).weight(2).apply(new EnchantRandomlyLootFunction.Builder()))
-                        .with(ItemEntry.builder(HMItems.LUSS_SWORD).weight(2).apply(new EnchantRandomlyLootFunction.Builder()));
+                        .with(ItemEntry.builder(HMItems.LUSS_AXE).weight(2).apply(EnchantRandomlyLootFunction.builder(registries)))
+                        .with(ItemEntry.builder(HMItems.LUSS_HOE).weight(2).apply(EnchantRandomlyLootFunction.builder(registries)))
+                        .with(ItemEntry.builder(HMItems.LUSS_PICKAXE).weight(2).apply(EnchantRandomlyLootFunction.builder(registries)))
+                        .with(ItemEntry.builder(HMItems.LUSS_SHOVEL).weight(2).apply(EnchantRandomlyLootFunction.builder(registries)))
+                        .with(ItemEntry.builder(HMItems.LUSS_SWORD).weight(2).apply(EnchantRandomlyLootFunction.builder(registries)));
                 supplier.pool(poolBuilder);
             }
         });

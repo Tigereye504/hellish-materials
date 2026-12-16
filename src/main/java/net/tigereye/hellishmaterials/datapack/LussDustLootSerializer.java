@@ -20,12 +20,12 @@ public class LussDustLootSerializer {
         //magnitude will probably default to 0, which is ok
 
         if(lootJson.blacklisted){
-            return new Pair<>(new Identifier(lootJson.blockID),new Pair<>(null,0));
+            return new Pair<>(Identifier.of(lootJson.blockID),new Pair<>(null,0));
         }
         if(lootJson.average == 0){
             lootJson.average = 1;
         }
-        return new Pair<>(new Identifier(lootJson.blockID), new Pair<>(new Identifier(lootJson.itemID),lootJson.average));
+        return new Pair<>(Identifier.of(lootJson.blockID), new Pair<>(Identifier.of(lootJson.itemID),lootJson.average));
 
     }
 }

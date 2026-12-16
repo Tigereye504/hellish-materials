@@ -1,6 +1,6 @@
 package net.tigereye.hellishmaterials.items.batet;
 
-import net.minecraft.client.item.TooltipContext;
+import net.minecraft.item.tooltip.TooltipType;
 import net.minecraft.item.*;
 import net.minecraft.text.Text;
 import net.minecraft.world.World;
@@ -11,22 +11,22 @@ import java.util.List;
 
 public class BatetAxe extends AxeItem {
 
-    public BatetAxe(ToolMaterial material, int attackDamage, float attackSpeed, Settings settings) {
-        super(material, attackDamage, attackSpeed, settings);
+    public BatetAxe(ToolMaterial material, float attackDamage, float attackSpeed, Settings settings) {
+        super(material, settings.attributeModifiers(MiningToolItem.createAttributeModifiers(material, attackDamage, attackSpeed)));
     }
 
-    public BatetAxe(ToolMaterial material, int attackDamage, float attackSpeed) {
-        super(material, attackDamage, attackSpeed, new Item.Settings());
+    public BatetAxe(ToolMaterial material, float attackDamage, float attackSpeed) {
+        this(material, attackDamage, attackSpeed, new Item.Settings());
     }
 
     public BatetAxe(ToolMaterial material) {
-        super(material, 3f, -3f, new Item.Settings());
+        this(material, 3f, -3f, new Item.Settings());
     }
 
 
     @Override
-    public void appendTooltip(ItemStack stack, @Nullable World world, List<Text> tooltip, TooltipContext context) {
-        super.appendTooltip(stack,world,tooltip,context);
+    public void appendTooltip(ItemStack stack, TooltipContext context, List<Text> tooltip, TooltipType type) {
+        super.appendTooltip(stack,context,tooltip,type);
         tooltip.add(Text.translatable("item." + HellishMaterials.MODID + ".batet_weapon.tooltip"));
     }
 }

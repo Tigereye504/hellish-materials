@@ -7,15 +7,15 @@ import net.minecraft.item.ToolMaterial;
 public class BaseSword extends SwordItem {
 
     public BaseSword(ToolMaterial material, int attackDamage, float attackSpeed, Settings settings) {
-        super(material, attackDamage, attackSpeed, settings);
+        super(material, settings.attributeModifiers(SwordItem.createAttributeModifiers(material, attackDamage, attackSpeed)));
     }
 
     public BaseSword(ToolMaterial material, int attackDamage, float attackSpeed) {
-        super(material, attackDamage, attackSpeed, new Item.Settings());
+        this(material, attackDamage, attackSpeed, new Item.Settings());
     }
 
     public BaseSword(ToolMaterial material) {
-        super(material, 0, -2.4f, new Item.Settings());
+        this(material, 0, -2.4f, new Item.Settings());
     }
     
 }

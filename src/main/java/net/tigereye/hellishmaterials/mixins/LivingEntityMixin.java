@@ -8,9 +8,11 @@ import net.minecraft.entity.data.DataTracker;
 import net.minecraft.entity.data.TrackedData;
 import net.minecraft.entity.data.TrackedDataHandlerRegistry;
 import net.minecraft.entity.effect.StatusEffect;
+import net.minecraft.registry.entry.RegistryEntry;
 import net.minecraft.entity.effect.StatusEffectInstance;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NbtCompound;
+import net.minecraft.server.world.ServerWorld;
 import net.minecraft.world.World;
 import net.tigereye.hellishmaterials.HellishMaterials;
 import net.tigereye.hellishmaterials.Utils;
@@ -34,13 +36,13 @@ public abstract class LivingEntityMixin extends Entity implements BloodDebtTrack
 
     @Shadow public abstract float getMaxHealth();
 
-    @Shadow public abstract boolean hasStatusEffect(StatusEffect effect);
+    @Shadow public abstract boolean hasStatusEffect(RegistryEntry<StatusEffect> effect);
 
     @Shadow public abstract boolean isDead();
 
     @Shadow public abstract boolean isAlive();
 
-    @Shadow @Nullable public abstract StatusEffectInstance getStatusEffect(StatusEffect effect);
+    @Shadow @Nullable public abstract StatusEffectInstance getStatusEffect(RegistryEntry<StatusEffect> effect);
 
     private static final TrackedData<Float> HM_BLOODDEBT = DataTracker.registerData(LivingEntity.class, TrackedDataHandlerRegistry.FLOAT);
     int HM_BloodDebtTimer = 0;
@@ -51,8 +53,8 @@ public abstract class LivingEntityMixin extends Entity implements BloodDebtTrack
     }
 
     @Inject(at = @At("TAIL"), method = "initDataTracker")
-    public void HellishMaterialsInitDataTrackerMixin(CallbackInfo info){
-        this.dataTracker.startTracking(HM_BLOODDEBT,0f);
+    public void HellishMaterialsInitDataTrackerMixin(DataTracker.Builder builder, CallbackInfo info){
+        builder.add(HM_BLOODDEBT,0f);
     }
 
     @ModifyVariable(at = @At(value = "CONSTANT",ordinal = 2,args = "floatValue=0.0F"), method = "applyDamage", argsOnly = true)
@@ -60,8 +62,8 @@ public abstract class LivingEntityMixin extends Entity implements BloodDebtTrack
         return Utils.applyDamageEffects((LivingEntity)(Object)this,changeAmount,source);
     }
 
-    @Inject(at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/LivingEntity;dropXp()V"), method = "drop", cancellable = true)
-    public void HellishMaterialsPreventDropXpMixin(DamageSource source, CallbackInfo ci){
+    @Inject(at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/LivingEntity;dropXp(Lnet/minecraft/entity/Entity;)V"), method = "drop", cancellable = true)
+    public void HellishMaterialsPreventDropXpMixin(ServerWorld world, DamageSource source, CallbackInfo ci){
         if(source.getAttacker() instanceof LivingEntity) {
             LivingEntity attacker = (LivingEntity) (source.getAttacker());
             ItemStack weapon = attacker.getStackInHand(((LivingEntity) (source.getAttacker())).getActiveHand());
@@ -130,7 +132,7 @@ public abstract class LivingEntityMixin extends Entity implements BloodDebtTrack
     @Inject(
             at = @At("HEAD"),
             method = "dropEquipment")
-    private void HellishMaterialsDropEquipmentMixin(CallbackInfo info){
+    private void HellishMaterialsDropEquipmentMixin(ServerWorld world, DamageSource source, boolean causedByPlayer, CallbackInfo info){
         setBloodDebt(0);
     }
 

@@ -1,6 +1,6 @@
 package net.tigereye.hellishmaterials.blocks;
 
-import net.fabricmc.fabric.api.object.builder.v1.block.FabricBlockSettings;
+import net.minecraft.block.AbstractBlock;
 import net.minecraft.block.Block;
 import net.minecraft.block.Blocks;
 import net.minecraft.sound.BlockSoundGroup;
@@ -8,9 +8,9 @@ import net.minecraft.sound.BlockSoundGroup;
 public class LussOre extends Block {
     
     public LussOre(){
-        super(FabricBlockSettings.copyOf(Blocks.GLASS)
+        super(AbstractBlock.Settings.copy(Blocks.GLASS)
             .strength(0.5f, 0.3f)
-            .luminance(14)
+            .luminance(state -> 14)
             .sounds(BlockSoundGroup.GLASS));
     }
 

@@ -1,20 +1,21 @@
 package net.tigereye.hellishmaterials.items.vuld.armor;
 
-import com.google.common.collect.ImmutableMultimap;
-import com.google.common.collect.Multimap;
-import net.minecraft.entity.EquipmentSlot;
-import net.minecraft.entity.attribute.EntityAttribute;
+import net.minecraft.component.type.AttributeModifierSlot;
+import net.minecraft.component.type.AttributeModifiersComponent;
 import net.minecraft.entity.attribute.EntityAttributeModifier;
 import net.minecraft.entity.attribute.EntityAttributes;
 import net.minecraft.item.ArmorItem;
 import net.minecraft.item.ArmorMaterial;
+import net.minecraft.registry.entry.RegistryEntry;
 import net.tigereye.hellishmaterials.items.BaseArmor;
+import net.tigereye.hellishmaterials.registration.HMArmorMaterials;
 
 public abstract class VuldArmor extends BaseArmor {
 
+    private AttributeModifiersComponent attributeModifiersWithHealthLoss;
 
-    public VuldArmor(ArmorMaterial material, ArmorItem.Type slot) {
-        super(material, slot);
+    public VuldArmor(RegistryEntry<ArmorMaterial> material, ArmorItem.Type slot) {
+        super(material, slot, HMArmorMaterials.VULD_DURABILITY_MULTIPLIER);
     }
     /*
     @Override
@@ -28,14 +29,12 @@ public abstract class VuldArmor extends BaseArmor {
     */
 
     @Override
-    public Multimap<EntityAttribute, EntityAttributeModifier> getAttributeModifiers(EquipmentSlot slot) {
-        Multimap<EntityAttribute, EntityAttributeModifier> oldMultiMap = super.getAttributeModifiers(slot);
-        if (slot == getSlotType()) {
-            ImmutableMultimap.Builder<EntityAttribute, EntityAttributeModifier> builder = ImmutableMultimap.builder();
-            builder.putAll(oldMultiMap).put(EntityAttributes.GENERIC_MAX_HEALTH,getHealthLoss());
-            return builder.build();
+    public AttributeModifiersComponent getAttributeModifiers() {
+        if (attributeModifiersWithHealthLoss == null) {
+            attributeModifiersWithHealthLoss = super.getAttributeModifiers().with(
+                    EntityAttributes.GENERIC_MAX_HEALTH, getHealthLoss(), AttributeModifierSlot.forEquipmentSlot(getSlotType()));
         }
-        return oldMultiMap;
+        return attributeModifiersWithHealthLoss;
     }
 
     abstract protected EntityAttributeModifier getHealthLoss();

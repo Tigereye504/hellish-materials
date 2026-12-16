@@ -6,6 +6,7 @@ import net.minecraft.block.entity.BlockEntity;
 import net.minecraft.entity.ItemEntity;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.nbt.NbtCompound;
+import net.minecraft.registry.RegistryWrapper;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Box;
 import net.minecraft.util.math.Direction;
@@ -44,8 +45,8 @@ public class VaporousVuldBlockEntity extends BlockEntity{
     }
 
     @Override
-    public void writeNbt(NbtCompound tag) {
-        super.writeNbt(tag);
+    protected void writeNbt(NbtCompound tag, RegistryWrapper.WrapperLookup registryLookup) {
+        super.writeNbt(tag, registryLookup);
         tag.putInt("timeOffset",timeOffset);
         tag.putDouble("age",age);
         tag.putDouble("progress",progress);
@@ -53,8 +54,8 @@ public class VaporousVuldBlockEntity extends BlockEntity{
     }
 
     @Override
-    public void readNbt(NbtCompound tag) {
-        super.readNbt(tag);
+    protected void readNbt(NbtCompound tag, RegistryWrapper.WrapperLookup registryLookup) {
+        super.readNbt(tag, registryLookup);
         timeOffset = tag.getInt("timeOffset");
         age = tag.getDouble("age");
         progress = tag.getDouble("progress");

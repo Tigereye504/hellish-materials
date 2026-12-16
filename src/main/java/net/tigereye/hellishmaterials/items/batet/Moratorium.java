@@ -1,6 +1,6 @@
 package net.tigereye.hellishmaterials.items.batet;
 
-import net.minecraft.client.item.TooltipContext;
+import net.minecraft.item.tooltip.TooltipType;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.Item;
@@ -36,14 +36,14 @@ public class Moratorium extends Item{
             user.heal(healing);
             BatetDeferment.addBloodDebt((BloodDebtTracker) user,healing*DEBT_FACTOR);
             user.getItemCooldownManager().set(this, 400);
-            itemStack.damage((int) healing, user, (Consumer<LivingEntity>) ((p) -> p.sendToolBreakStatus(user.getActiveHand())));
+            itemStack.damage((int) healing, user, LivingEntity.getSlotForHand(hand));
         }
         return TypedActionResult.success(itemStack);
     }
 
     @Override
-    public void appendTooltip(ItemStack stack, @Nullable World world, List<Text> tooltip, TooltipContext context) {
-        super.appendTooltip(stack,world,tooltip,context);
+    public void appendTooltip(ItemStack stack, TooltipContext context, List<Text> tooltip, TooltipType type) {
+        super.appendTooltip(stack,context,tooltip,type);
         tooltip.add(Text.translatable("item." + HellishMaterials.MODID + ".moratorium.tooltip"));
     }
 }

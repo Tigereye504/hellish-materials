@@ -28,6 +28,6 @@ public class FlaskOfVaporousVuldEntityRenderer extends EntityRenderer<FlaskOfVap
 
     @Override
     public Identifier getTexture(FlaskOfVaporousVuldEntity entity) {
-        return new Identifier(HellishMaterials.MODID,"flask_of_vaporous_vuld");
+        return Identifier.of(HellishMaterials.MODID,"flask_of_vaporous_vuld");
     }
 }

@@ -1,7 +1,10 @@
 package net.tigereye.hellishmaterials.items.batet;
 
 import net.minecraft.item.ToolMaterial;
+import net.minecraft.block.Block;
 import net.minecraft.recipe.Ingredient;
+import net.minecraft.registry.tag.BlockTags;
+import net.minecraft.registry.tag.TagKey;
 import net.tigereye.hellishmaterials.registration.HMItems;
 
 public class BatetMaterial implements ToolMaterial{
@@ -22,8 +25,8 @@ public class BatetMaterial implements ToolMaterial{
     }
 
     @Override
-    public int getMiningLevel() {
-        return 2; //iron tier
+    public TagKey<Block> getInverseTag() {
+        return BlockTags.INCORRECT_FOR_IRON_TOOL; //iron tier
     }
 
     @Override

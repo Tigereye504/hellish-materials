@@ -11,13 +11,12 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.item.ToolItem;
 import net.minecraft.util.math.random.Random;
 import net.tigereye.hellishmaterials.interfaces.BloodDebtTracker;
-import net.tigereye.hellishmaterials.items.batet.BatetArmorMaterial;
 import net.tigereye.hellishmaterials.items.batet.BatetMaterial;
 import net.tigereye.hellishmaterials.items.luss.LussMaterial;
-import net.tigereye.hellishmaterials.items.vuld.armor.VuldArmorMaterial;
 import net.tigereye.hellishmaterials.items.vuld.tools.VuldMaterial;
 import net.tigereye.hellishmaterials.mechanics.BatetDeferment;
 import net.tigereye.hellishmaterials.mechanics.LussLuck;
+import net.tigereye.hellishmaterials.registration.HMArmorMaterials;
 import net.tigereye.hellishmaterials.registration.HMDamageTypes;
 import net.tigereye.hellishmaterials.registration.HMItems;
 import net.tigereye.hellishmaterials.registration.HMStatusEffects;
@@ -35,7 +34,7 @@ public class Utils {
         if (item instanceof ToolItem) {
             isValidMaterial = ((ToolItem) item).getMaterial() instanceof VuldMaterial;
         } else if (item instanceof ArmorItem) {
-            isValidMaterial = ((ArmorItem) item).getMaterial() instanceof VuldArmorMaterial;
+            isValidMaterial = ((ArmorItem) item).getMaterial().value() == HMArmorMaterials.VULD.value();
         }
         return tool.isIn(HMItems.TAG_VULD) || isValidMaterial;
     }
@@ -49,7 +48,7 @@ public class Utils {
         if (item instanceof ToolItem) {
             isValidMaterial = ((ToolItem) item).getMaterial() instanceof BatetMaterial;
         } else if (item instanceof ArmorItem) {
-            isValidMaterial = ((ArmorItem) item).getMaterial() instanceof BatetArmorMaterial;
+            isValidMaterial = ((ArmorItem) item).getMaterial().value() == HMArmorMaterials.BATET.value();
         }
         return tool.isIn(HMItems.TAG_BATET) || isValidMaterial;
     }

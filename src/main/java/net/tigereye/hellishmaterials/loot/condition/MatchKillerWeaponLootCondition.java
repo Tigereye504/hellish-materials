@@ -1,5 +1,7 @@
 package net.tigereye.hellishmaterials.loot.condition;
 
+import com.mojang.serialization.MapCodec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.item.ItemStack;
@@ -11,6 +13,10 @@ import net.minecraft.predicate.item.ItemPredicate;
 import net.tigereye.hellishmaterials.registration.HMLootConditionTypes;
 
 public class MatchKillerWeaponLootCondition implements LootCondition {
+    public static final MapCodec<MatchKillerWeaponLootCondition> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
+            ItemPredicate.CODEC.fieldOf("predicate").forGetter(condition -> condition.predicate)
+    ).apply(instance, MatchKillerWeaponLootCondition::new));
+
     final ItemPredicate predicate;
 
     public MatchKillerWeaponLootCondition(ItemPredicate predicate) {
@@ -24,7 +30,7 @@ public class MatchKillerWeaponLootCondition implements LootCondition {
 
     @Override
     public boolean test(LootContext lootContext) {
-        Entity entity = lootContext.get(LootContextParameters.DIRECT_KILLER_ENTITY);
+        Entity entity = lootContext.get(LootContextParameters.DIRECT_ATTACKING_ENTITY);
         ItemStack tool = null;
         if(entity instanceof LivingEntity lEntity){
             try {

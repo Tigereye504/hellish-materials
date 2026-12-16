@@ -18,9 +18,12 @@ public class HellishMaterials implements ModInitializer{
     @Override
     public void onInitialize() {
         HMConfig.init();
+        HMStatusEffects.register();
+        HMArmorMaterials.register();
         HMEntities.register();
         HMItems.register();
-        HMStatusEffects.register();
+        HMBrewingRecipes.register();
+        HMLootConditionTypes.register();
         HMLootTables.register();
         HMLussRandomAttackEffects.register();
         HMLussRandomBreakEffects.register();

@@ -2,7 +2,10 @@ package net.tigereye.hellishmaterials.items.vuld.tools;
 
 import net.minecraft.item.Items;
 import net.minecraft.item.ToolMaterial;
+import net.minecraft.block.Block;
 import net.minecraft.recipe.Ingredient;
+import net.minecraft.registry.tag.BlockTags;
+import net.minecraft.registry.tag.TagKey;
 
 public class VuldMaterial implements ToolMaterial{
 
@@ -23,9 +26,8 @@ public class VuldMaterial implements ToolMaterial{
     }
 
     @Override
-    public int getMiningLevel() {
-        return 4;   //diamond+, though most things that tough
-                    //you probably don't want to destroy...
+    public TagKey<Block> getInverseTag() {
+        return BlockTags.INCORRECT_FOR_NETHERITE_TOOL; //diamond+, though most things that tough you probably don't want to destroy...
     }
 
     @Override

@@ -4,6 +4,7 @@ import com.google.gson.Gson;
 import net.fabricmc.fabric.api.resource.SimpleSynchronousResourceReloadListener;
 import net.minecraft.item.ItemStack;
 import net.minecraft.recipe.CraftingRecipe;
+import net.minecraft.recipe.RecipeEntry;
 import net.minecraft.recipe.RecipeType;
 import net.minecraft.recipe.ShapelessRecipe;
 import net.minecraft.registry.Registries;
@@ -28,12 +29,13 @@ public class LussDustLootManager implements SimpleSynchronousResourceReloadListe
 
     @Override
     public Identifier getFabricId() {
-        return new Identifier(HellishMaterials.MODID, RESOURCE_LOCATION);
+        return Identifier.of(HellishMaterials.MODID, RESOURCE_LOCATION);
     }
 
     @Override
     public void reload(ResourceManager manager) {
         knownOutputs.clear();
+        singleBlockRecipes = null;
         HellishMaterials.LOGGER.info("Loading Lust Dust Loot Entries.");
         for(Identifier id : manager.findResources(RESOURCE_LOCATION, id -> id.getPath().endsWith(".json")).keySet()) {
             var resource = manager.getResource(id);
@@ -79,7 +81,7 @@ public class LussDustLootManager implements SimpleSynchronousResourceReloadListe
         for (ShapelessRecipe recipe:
                 singleBlockRecipes) {
             if(recipe.getIngredients().get(0).test(Registries.BLOCK.get(block).asItem().getDefaultStack())){
-                ItemStack itemStack = recipe.getOutput(world.getRegistryManager());
+                ItemStack itemStack = recipe.getResult(world.getRegistryManager());
                 output = new Pair<>(Registries.ITEM.getId(itemStack.getItem()),itemStack.getCount());
                 knownOutputs.put(block,output);
                 return output;
@@ -92,9 +94,10 @@ public class LussDustLootManager implements SimpleSynchronousResourceReloadListe
 
     private static void populateRecipeList(World world){
         singleBlockRecipes = new LinkedList<>();
-        List<CraftingRecipe> craftingRecipes = world.getRecipeManager().listAllOfType(RecipeType.CRAFTING);
-        for (CraftingRecipe recipe:
+        List<RecipeEntry<CraftingRecipe>> craftingRecipes = world.getRecipeManager().listAllOfType(RecipeType.CRAFTING);
+        for (RecipeEntry<CraftingRecipe> entry:
                 craftingRecipes) {
+            CraftingRecipe recipe = entry.value();
             if(recipe instanceof ShapelessRecipe && recipe.getIngredients().size() == 1) {
                 singleBlockRecipes.add((ShapelessRecipe)recipe);
             }

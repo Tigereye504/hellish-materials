@@ -1,8 +1,9 @@
 package net.tigereye.hellishmaterials.items.batet;
 
-import net.minecraft.client.item.TooltipContext;
+import net.minecraft.item.tooltip.TooltipType;
 import net.minecraft.entity.AreaEffectCloudEntity;
 import net.minecraft.entity.effect.StatusEffect;
+import net.minecraft.registry.entry.RegistryEntry;
 import net.minecraft.entity.effect.StatusEffectInstance;
 import net.minecraft.entity.effect.StatusEffects;
 import net.minecraft.entity.player.PlayerEntity;
@@ -126,7 +127,7 @@ public class ExplodingDice extends DiceItem {
         return TypedActionResult.success(user.getStackInHand(hand));
     }
 
-    private StatusEffect getPrizeStatusEffectType(int die1){
+    private RegistryEntry<StatusEffect> getPrizeStatusEffectType(int die1){
         return switch (die1) {
             case 1 -> StatusEffects.JUMP_BOOST;
             case 2 -> StatusEffects.HEALTH_BOOST;
@@ -160,8 +161,8 @@ public class ExplodingDice extends DiceItem {
     }
 
     @Override
-    public void appendTooltip(ItemStack stack, @Nullable World world, List<Text> tooltip, TooltipContext context) {
-        super.appendTooltip(stack,world,tooltip,context);
+    public void appendTooltip(ItemStack stack, TooltipContext context, List<Text> tooltip, TooltipType type) {
+        super.appendTooltip(stack,context,tooltip,type);
         tooltip.add(Text.translatable("item." + HellishMaterials.MODID + ".exploding_dice.tooltip"));
     }
 }

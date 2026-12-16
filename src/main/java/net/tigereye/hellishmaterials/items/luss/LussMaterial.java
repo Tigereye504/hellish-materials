@@ -1,7 +1,10 @@
 package net.tigereye.hellishmaterials.items.luss;
 
 import net.minecraft.item.ToolMaterial;
+import net.minecraft.block.Block;
 import net.minecraft.recipe.Ingredient;
+import net.minecraft.registry.tag.BlockTags;
+import net.minecraft.registry.tag.TagKey;
 import net.tigereye.hellishmaterials.registration.HMItems;
 
 public class LussMaterial implements ToolMaterial{
@@ -22,8 +25,8 @@ public class LussMaterial implements ToolMaterial{
     }
 
     @Override
-    public int getMiningLevel() {
-        return 3; //diamond, so you can actually do stuff
+    public TagKey<Block> getInverseTag() {
+        return BlockTags.INCORRECT_FOR_DIAMOND_TOOL; //diamond, so you can actually do stuff
     }
 
     @Override

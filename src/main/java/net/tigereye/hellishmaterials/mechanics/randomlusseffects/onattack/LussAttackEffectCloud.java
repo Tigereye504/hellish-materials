@@ -3,13 +3,14 @@ package net.tigereye.hellishmaterials.mechanics.randomlusseffects.onattack;
 import net.minecraft.entity.AreaEffectCloudEntity;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.effect.StatusEffect;
+import net.minecraft.registry.entry.RegistryEntry;
 import net.minecraft.entity.effect.StatusEffectInstance;
 
 public class LussAttackEffectCloud implements LussAttackEffect{
 
 
     Quality quality;
-    StatusEffect effect;
+    RegistryEntry<StatusEffect> effect;
     int weight;
     int duration;
     int amplification;
@@ -17,7 +18,7 @@ public class LussAttackEffectCloud implements LussAttackEffect{
     int cloudDurationPerUse;
     float cloudRadius;
 
-    public LussAttackEffectCloud(Quality quality, int weight, StatusEffect effect, int duration, int amplification, int cloudDuration, int cloudDurationPerUse, float cloudRadius){
+    public LussAttackEffectCloud(Quality quality, int weight, RegistryEntry<StatusEffect> effect, int duration, int amplification, int cloudDuration, int cloudDurationPerUse, float cloudRadius){
         this.quality = quality;
         this.effect = effect;
         this.duration = duration;
